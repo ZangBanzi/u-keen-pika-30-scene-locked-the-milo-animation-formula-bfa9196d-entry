@@ -14,6 +14,8 @@ TEXT = "MILO & THE RAIN LANTERN — SCENE-LOCKED FORMULA: CANON (verbatim in eve
 
 
 def output_dir() -> Path:
+    # Resolution order: explicit --output flag, then the environment
+    # variable the grader sets, then the container's /output default.
     args = sys.argv[1:]
     if "--output" in args:
         return Path(args[args.index("--output") + 1])
