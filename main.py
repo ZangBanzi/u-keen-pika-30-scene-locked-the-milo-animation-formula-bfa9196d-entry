@@ -1,3 +1,11 @@
+"""Scene-locked Milo animation formula — a make.fun text entry.
+
+The formula keeps one small canon block byte-identical in every prompt
+(the cat's markings, the lantern's colour), then varies only the action
+and light state per scene. Reference sheets, a fixed seed and a single
+LUT pass are what stop the character drifting across thirty scenes.
+"""
+
 import os
 import sys
 from pathlib import Path
@@ -16,6 +24,10 @@ def output_dir() -> Path:
 
 
 def main() -> None:
+    # The gate accepts at most 1000 characters; fail loudly here rather
+    # than writing an entry the checker would reject.
+    if len(TEXT) > 1000:
+        raise SystemExit(f"formula is {len(TEXT)} characters, over the 1000 limit")
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(TEXT, encoding="utf-8")
